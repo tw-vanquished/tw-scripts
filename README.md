@@ -149,3 +149,11 @@ javascript:$.getScript("https://cdn.jsdelivr.net/gh/tw-vanquished/tw-scripts@mai
 ```
 javascript:$.getScript("https://cdn.jsdelivr.net/gh/tw-vanquished/tw-scripts@main/Pending/apoyosEntrantes.js")
 ```
+
+### resourceSender
+
+*Not yet submitted for review.* This is an **edit of the original resource sender by Shinko to Kuma (Sophie)**: everything except the mode selector is the original script. Enter a target coordinate to get one row per village with a send button, and each click sends that village's resources. The new **Mode** selector sets how much each row sends. **Balanced (Minting)** is the original behaviour: it always sends the coin ratio (28,000 : 30,000 : 25,000), so the scarcest resource limits the send. **Unbalanced (Send All)** sends that balanced share, then fills the village's remaining free merchants with whatever is left of each resource. *Keep WH%* applies in both modes. Pick the mode before your first send, because changing it redraws the list from the data loaded when the script started. The script does not check the target's warehouse, so anything over its capacity is lost.
+
+```
+javascript:$.getScript("https://cdn.jsdelivr.net/gh/tw-vanquished/tw-scripts@main/Pending/resourceSender.js")
+```
