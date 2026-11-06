@@ -94,12 +94,20 @@ javascript:$.getScript("https://cdn.jsdelivr.net/gh/tw-vanquished/tw-scripts@mai
 
 ### supportSender v1.2
 
-*Submitted for review as an update to v1.1 above, which is still under review; v1.2 includes everything in v1.1.*
+*Not approved: the review asked for a shared village-list cache with at least one hour between downloads (v1.2 downloaded the list again on every Load plan). Fixed in v1.3 below; v1.2 includes everything in v1.1.*
 
 v1.1 plus an **exact split**: the shares always add up to the amounts typed (7 spies over 10 villages = 1 spy from the 7 villages holding the most), and *Fill inputs* / *Fill current target* can be pressed again without deselecting the villages. Fixes: village names that contain coordinates no longer confuse the rows or the target; the sigil counts in the plan's *send by* time and *TOO LATE* check for the current target; two plan orders from the same village are typed together; plan times are shown in server time; a missing target is reported; a broken saved theme colour no longer stops the script; the village list is not downloaded again for coordinates without a village; the mobile site and sitter links are handled. The *pop* column is now labelled *def pop* (heavy cavalry counts 4, spies 0).
 
 ```
 javascript:$.getScript("https://cdn.jsdelivr.net/gh/tw-vanquished/tw-scripts@main/Pending/supportSenderv1-2.js")
+```
+
+### supportSender v1.3
+
+*Not yet submitted for review.* v1.2 plus a **shared village-list cache**: the game's village list (`/map/village.txt`, used to link each plan target to its village) is kept once per world for every plan, tab and run, and downloaded at most once an hour — and only when a plan target is not in it yet. Loading a new plan no longer downloads it.
+
+```
+javascript:$.getScript("https://cdn.jsdelivr.net/gh/tw-vanquished/tw-scripts@main/Pending/supportSenderv1-3.js")
 ```
 
 ### incomingOrders v2.0
