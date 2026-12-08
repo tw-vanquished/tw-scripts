@@ -5,7 +5,8 @@
 // member picked. It reads the game's "active commands" column (the
 // commands_outgoing icon) for every member of the tribe and shows, in a dialog:
 //   - the totals: active commands, members sending, members without commands;
-//   - every member and their active commands, the most first;
+//   - every member and their active commands, the most first, with a link to
+//     their profile and a mail icon that opens a new message to them;
 //   - "Copy data": copies this reading as JSON text, for a tribe tool outside
 //     the game where the player pastes it by hand to keep the tribe's history
 //     and compare readings;
@@ -45,6 +46,8 @@
             sending: "Members sending",
             idle: "Without commands",
             player: "Player",
+            mail: "Message",
+            mailTitle: "Send a message to {name}",
             copyRecord: "Copy data",
             copyBb: "Copy BB code",
             hint: "Click Copy data, then paste it in your tribe tool.",
@@ -67,6 +70,8 @@
             sending: "Miembros enviando",
             idle: "Sin órdenes",
             player: "Jugador",
+            mail: "Mensaje",
+            mailTitle: "Enviar mensaje a {name}",
             copyRecord: "Copiar datos",
             copyBb: "Copiar código BB",
             hint: "Pulsa Copiar datos y pégalos en tu herramienta de tribu.",
@@ -237,13 +242,33 @@
             '<textarea data-sa-part="manual-text" readonly rows="6" style="width:100%;box-sizing:border-box"></textarea></div>' +
             '<div style="max-height:50vh;overflow:auto">' +
             '<table class="vis" style="width:100%">' +
-            '<tr><th>#</th><th>' + esc(T.player) + '</th><th style="text-align:right">' + esc(T.commands) + "</th></tr>";
+            '<tr><th>#</th><th>' + esc(T.player) + '</th><th style="text-align:right">' + esc(T.commands) + "</th>" +
+            "<th>" + esc(T.mail) + "</th></tr>";
         sorted.forEach(function (p, i) {
+            var mailTitle = T.mailTitle.replace("{name}", function () { return p.name; });
             html += "<tr><td>" + (i + 1) + "</td>" +
                 '<td><a href="' + esc(p.href) + '">' + esc(p.name) + "</a></td>" +
-                '<td style="text-align:right' + (p.count === 0 ? ";color:#999" : "") + '">' + p.count + "</td></tr>";
+                '<td style="text-align:right' + (p.count === 0 ? ";color:#999" : "") + '">' + p.count + "</td>" +
+                '<td style="text-align:center"><a href="' + esc(mailHref(p.href, p.id)) + '" title="' + esc(mailTitle) + '">' +
+                mailIcon(mailTitle) + "</a></td></tr>";
         });
         return html + "</table></div></div>";
+    }
+
+    // The game's new-message screen addressed to the member: their profile link
+    // with screen=mail&mode=new and player=<id>, so the page's other parameters
+    // (the village, and a sitter's t=) stay as the game wrote them.
+    function mailHref(profileHref, id) {
+        return profileHref.replace(/([?&])screen=info_player\b/, "$1screen=mail&mode=new")
+            .replace(/([?&])id=\d+/, "$1player=" + id);
+    }
+
+    // The game's mail icon where the page defines its image folder, else a word.
+    function mailIcon(label) {
+        if (typeof window.image_base === "string" && window.image_base) {
+            return '<img src="' + esc(window.image_base + "mail.webp") + '" alt="' + esc(label) + '" style="vertical-align:middle">';
+        }
+        return esc(T.mail);
     }
 
     // The dialog's two buttons. The game's Dialog.show puts the dialog on the
