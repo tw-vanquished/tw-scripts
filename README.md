@@ -165,3 +165,11 @@ javascript:$.getScript("https://cdn.jsdelivr.net/gh/tw-vanquished/tw-scripts@mai
 ```
 javascript:$.getScript("https://cdn.jsdelivr.net/gh/tw-vanquished/tw-scripts@main/Pending/resourceSender.js")
 ```
+
+### sendingActivity
+
+*Not yet submitted for review.* Run it on the tribe troop overview (Tribe → Members → Troops, with no member picked) to see how much the tribe is sending: the total of active commands, how many members are sending and how many have no commands, and every member with their active commands, most first. Two buttons copy the reading: **Copy data** as JSON text, to paste by hand into a tribe tool that keeps the history and compares readings, and **Copy BB code** for the tribe forum or a mail. Reads the page only: nothing is fetched, sent or stored, and nothing is copied until you click. Works on any world and language (with or without archers); the interface is in Spanish on Spanish servers and in English elsewhere.
+
+```
+javascript:$.getScript("https://cdn.jsdelivr.net/gh/tw-vanquished/tw-scripts@main/Pending/sendingActivity.js")
+```
