@@ -166,6 +166,14 @@ javascript:$.getScript("https://cdn.jsdelivr.net/gh/tw-vanquished/tw-scripts@mai
 javascript:$.getScript("https://cdn.jsdelivr.net/gh/tw-vanquished/tw-scripts@main/Pending/resourceSender.js")
 ```
 
+### reportsExport v2
+
+*Not yet approved, and not yet submitted for review (the reportsExport above is the approved version).* Same exporter, buttons and file name, but it **exports everything the report page says**: each report gets one new field, `extra`, with the luck's sign, who won, the exact milliseconds, the sent, return and forwarded times, flags and bonuses, building damage from rams and catapults, loyalty, haul, the scouted relic, and every other row of the page as text (a conquest's list of villages with the defender's troops included). All the fields from before are unchanged. It reads more of the same report pages: no extra requests.
+
+```
+javascript:$.getScript("https://cdn.jsdelivr.net/gh/tw-vanquished/tw-scripts@main/Pending/reportsExportv2.js")
+```
+
 ### sendingActivity
 
 *Not yet submitted for review.* Run it on the tribe troop overview (Tribe → Members → Troops, with no member picked) to see how much the tribe is sending: the total of active commands, how many members are sending and how many have no commands, and every member with their active commands, most first, with a link to their profile and a mail icon that opens a new message to them in one click. Two buttons copy the reading: **Copy data** as JSON text, to paste by hand into a tribe tool that keeps the history and compares readings, and **Copy BB code** for the tribe forum or a mail. Reads the page only: nothing is fetched, sent or stored, and nothing is copied until you click. Works on any world and language (with or without archers); the interface is in Spanish on Spanish servers and in English elsewhere.
